@@ -1,0 +1,147 @@
+/* --------------------------- Font --------------------------- */
+
+@font-face {
+    font-family: "Ubuntu";
+    src: url("../font/Ubuntu-M.ttf") format("truetype");
+}
+
+/* --------------------------- Header --------------------------- */
+
+#nav {
+    width: 100%;
+    height: 15vh;
+    background-color: blueviolet;
+    color: white;
+    font-size: 2em;
+    font-family: Ubuntu;
+    text-align: center;
+    line-height: 14vh;
+}
+
+/* --------------------------- Form --------------------------- */
+
+/* CONTAINER PRINCIPAL: Centraliza e define a largura (90% - igual à tabela) */
+#input-data {
+    width: 90%; 
+    font-family: Ubuntu;
+    margin: 5vh auto 0 auto;
+    display: flex;
+    flex-wrap: nowrap; /* CRUCIAL: Impede quebras de linha para manter tudo em uma linha */
+    justify-content: space-between; /* Distribui os itens uniformemente */
+    align-items: center; 
+}
+
+/* Campos de Texto (Inputs) */
+.input-text {
+    flex: 1; /* Permite que os campos cresçam e se distribuam */
+    min-width: 100px; /* Largura mínima para evitar que o campo fique muito apertado */
+    margin: 5px; /* Margem entre os campos */
+    height: 35px;
+    padding-left: 5px;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #262626;
+    transition: 0.25s;
+    outline: none;
+    box-sizing: border-box; /* Inclui padding e borda na largura total */
+}
+
+.input-text:focus{
+    border-color: blueviolet;
+}
+
+/* Botão de Submit */
+#submit_btn {
+    flex: 0 0 auto; /* Impede o botão de crescer e mantém o tamanho natural */
+    margin: 5px; 
+    height: 39px;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #262626;
+    cursor: pointer;
+    transition: 0.3s all ease;
+    padding: 0 15px; /* Adiciona padding para o texto do botão */
+}
+
+#submit_btn:hover {
+    background-color: #383838;
+    border-color: #383838;
+    color: white;
+}
+
+/* Esconde as setas de incremento/decremento */
+input::-webkit-outer-spin-button, 
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+/* Estilo para o modo de edição */
+.update-mode {
+    background-color: blueviolet;
+    border-color: blueviolet;
+    color: white;
+}
+
+/* --------------------------- Table --------------------------- */
+
+/* Largura da tabela sincronizada com o formulário e centralizada */
+#myTable {
+    font-family: Ubuntu;
+    width: 90%; 
+    margin: 5vh auto 5vh auto; 
+    border-collapse: collapse;
+}
+
+#myTable th {
+    height: 40px;
+    background-color: blueviolet;
+    color: white;
+    font-weight: bold;
+    border: blueviolet;
+}
+
+#myTable td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+#myTable tr:nth-child(even){
+    background-color: #f2f2f2;
+}
+
+#myTable tr:hover {
+    background-color: #ddd;
+}
+
+.edit-btn {
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.remove-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    margin: 2px 2px;
+    cursor: pointer;
+    border-radius: 5px;
+}

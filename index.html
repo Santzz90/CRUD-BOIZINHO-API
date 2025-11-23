@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Animais (Estilo Vinho)</title>
+
+    <style>
+        :root {
+            --cor-primaria: #800020; /* Bordô Escuro/Vinho */
+            --cor-secundaria: #B7410E; /* Vermelho Telha/Cobre */
+            --cor-fundo: #F5F5DC; /* Bege/Creme */
+            --cor-texto: #333333; /* Cinza Escuro */
+            --cor-sucesso: #008000; /* Verde */
+            --cor-erro: #D22B2B; /* Vermelho Berrante */
+            --cor-borda: #A0522D; /* Marrom para bordas */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif; 
+            font-style: italic;
+            background-color: var(--cor-fundo);
+            margin: 0;
+            padding: 0;
+            color: var(--cor-texto);
+        }
+
+        #nav {
+            background-color: var(--cor-primaria);
+            color: var(--cor-fundo); /* Texto em Bege no fundo Vinho */
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            font-style: normal; /* Mantendo o título principal em estilo normal para destaque */
+        }
+
+        #table-section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        #input-data {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: center;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-text {
+            padding: 12px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 6px;
+            font-size: 15px;
+            flex-grow: 1;
+            font-style: italic;
+        }
+
+        #submit_btn {
+            padding: 12px 25px;
+            background-color: var(--cor-secundaria); /* Vermelho Telha */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: background-color 0.2s, transform 0.1s;
+            font-style: normal; /* Botão com texto em estilo normal para melhor legibilidade */
+        }
+
+        #submit_btn:hover {
+            background-color: #A33309; /* Tom mais escuro */
+        }
+        #submit_btn:active {
+            transform: scale(0.98);
+        }
+
+        #myTable {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #table-header,
+        #myTable th {
+            background-color: var(--cor-primaria);
+            color: var(--cor-fundo);
+            padding: 15px 10px;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 700;
+            font-style: normal; /* Cabeçalho da tabela em estilo normal */
+        }
+
+        #myTable td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #E5E7EB;
+            font-size: 14px;
+        }
+
+        /* Linhas zebradas */
+        #tableBody tr:nth-child(even) {
+            background-color: #FAFAD2; /* Amarelo claro/Bege mais claro */
+        }
+
+        .action-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: white;
+            transition: opacity 0.2s;
+            font-style: normal; /* Botões de ação em estilo normal */
+        }
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+
+        .edit-btn {
+            background-color: var(--cor-sucesso);
+        }
+
+        .delete-btn {
+            background-color: var(--cor-erro);
+        }
+        
+        #loading-message {
+            text-align: center;
+            padding: 30px;
+            color: var(--cor-texto);
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav">
+        Cadastro de Animais
+    </div>
+    
+    <section id="table-section">
+        <form id="animalForm">
+            <div id="input-data">
+                <input id="animal_id" name="animal_id" type="hidden" value="" />
+                
+                <input id="nome" name="nome" class="input-text" placeholder="Nome" type="text" required />
+                <input id="etiqueta" name="etiqueta" class="input-text" placeholder="Etiqueta/Identificador" type="text" />
+                <input id="data_nascimento" name="data_nascimento" class="input-text" placeholder="Data de Nasc. (AAAA-MM-DD)" type="date" /> 
+                <input id="peso_nascimento" name="peso_nascimento" class="input-text" placeholder="Peso ao Nascer (kg)" type="number" step="0.01" />
+                <input id="pai" name="pai" class="input-text" placeholder="Pai (Opcional)" type="text" />
+                <input id="mae" name="mae" class="input-text" placeholder="Mãe (Opcional)" type="text" />
+
+                <input id="submit_btn" class="input-btn" type="submit" value="Salvar" />
+            </div>
+        </form>
+        
+        <table id="myTable">
+            <thead>
+                <tr id="table-header">
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Etiqueta</th>
+                    <th>Nascimento</th>
+                    <th>Peso (kg)</th>
+                    <th>Pai</th>
+                    <th>Mãe</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                </tbody>
+        </table>
+        
+        <p id="loading-message">Carregando dados...</p>
+        
+    </section>
+    
+    <script>
+        const API_URL = 'http://localhost:3000/animais';
+
+        const animalForm = document.getElementById('animalForm');
+        const tableBody = document.getElementById('tableBody');
+        const animalIdInput = document.getElementById('animal_id');
+        const nomeInput = document.getElementById('nome');
+        const etiquetaInput = document.getElementById('etiqueta');
+        const dataNascimentoInput = document.getElementById('data_nascimento');
+        const pesoNascimentoInput = document.getElementById('peso_nascimento');
+        const paiInput = document.getElementById('pai');
+        const maeInput = document.getElementById('mae');
+        const submitBtn = document.getElementById('submit_btn');
+        const loadingMessage = document.getElementById('loading-message');
+
+
+        function formatDateForDisplay(dateString) {
+            if (!dateString) return '';
+            try {
+                if (dateString instanceof Date) {
+                    dateString = dateString.toISOString().split('T')[0];
+                }
+                const [year, month, day] = dateString.split('-');
+                return `${day}/${month}/${year}`;
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        function createAnimalRow(animal) {
+            const row = tableBody.insertRow();
+            
+            const pesoFormatado = animal.peso_nascimento ? parseFloat(animal.peso_nascimento).toFixed(2) : '';
+            
+            row.insertCell().textContent = animal.id;
+            row.insertCell().textContent = animal.nome;
+            row.insertCell().textContent = animal.etiqueta || '';
+            row.insertCell().textContent = formatDateForDisplay(animal.data_nascimento);
+            row.insertCell().textContent = pesoFormatado;
+            row.insertCell().textContent = animal.pai || '';
+            row.insertCell().textContent = animal.mae || '';
+
+            const actionCell = row.insertCell();
+            const editBtn = document.createElement('button');
+            editBtn.textContent = 'Editar';
+            editBtn.className = 'action-btn edit-btn';
+            editBtn.onclick = () => loadAnimalForEdit(animal.id);
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Remover';
+            deleteBtn.className = 'action-btn delete-btn';
+            deleteBtn.onclick = () => deleteAnimal(animal.id);
+
+            actionCell.appendChild(editBtn);
+            actionCell.appendChild(deleteBtn);
+        }
+
+        async function fetchAndRenderAnimals() {
+            tableBody.innerHTML = '';
+            loadingMessage.style.display = 'block';
+
+            try {
+                const response = await fetch(API_URL);
+                const animals = await response.json();
+
+                loadingMessage.style.display = 'none';
+
+                if (animals.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 20px; font-style: italic;">Nenhum animal cadastrado.</td></tr>';
+                    return;
+                }
+
+                animals.forEach(createAnimalRow);
+            } catch (error) {
+                console.error('Erro ao buscar animais:', error);
+                loadingMessage.textContent = 'Falha ao carregar dados. Verifique o servidor Node.js (http://localhost:3000).';
+                loadingMessage.style.color = 'var(--cor-erro)';
+            }
+        }
+
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const id = animalIdInput.value;
+            const isEditing = !!id;
+
+            const data = {
+                nome: nomeInput.value,
+                etiqueta: etiquetaInput.value,
+                data_nascimento: dataNascimentoInput.value,
+                peso_nascimento: pesoNascimentoInput.value,
+                pai: paiInput.value,
+                mae: maeInput.value
+            };
+
+            let url = API_URL;
+            let method = 'POST';
+
+            if (isEditing) {
+                url = `${API_URL}/${id}`;
+                method = 'PUT';
+            }
+
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || `Erro HTTP: ${response.status}`);
+                }
+                
+                clearForm();
+                fetchAndRenderAnimals();
+                alert(`Animal ${isEditing ? 'atualizado' : 'inserido'} com sucesso!`);
+
+            } catch (error) {
+                console.error('Erro na operação:', error);
+                alert(`Erro ao salvar o animal: ${error.message}. Verifique a etiqueta única (se já existe) e a conexão com o servidor.`);
+            }
+        }
+
+        async function loadAnimalForEdit(id) {
+            try {
+                const response = await fetch(`${API_URL}/${id}`);
+                const animal = await response.json();
+
+                animalIdInput.value = animal.id;
+                nomeInput.value = animal.nome;
+                etiquetaInput.value = animal.etiqueta || '';
+                dataNascimentoInput.value = animal.data_nascimento || '';
+                pesoNascimentoInput.value = animal.peso_nascimento || '';
+                paiInput.value = animal.pai || '';
+                maeInput.value = animal.mae || '';
+                
+                submitBtn.value = 'Atualizar';
+                nomeInput.focus();
+                
+            } catch (error) {
+                console.error('Erro ao carregar animal para edição:', error);
+                alert('Não foi possível carregar os dados para edição.');
+            }
+        }
+
+        async function deleteAnimal(id) {
+            if (!confirm('Tem certeza que deseja remover este animal?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || `Erro HTTP: ${response.status}`);
+                }
+
+                alert('Animal removido com sucesso!');
+                fetchAndRenderAnimals();
+                
+            } catch (error) {
+                console.error('Erro ao remover animal:', error);
+                alert(`Erro ao remover o animal: ${error.message}`);
+            }
+        }
+
+        function clearForm() {
+            animalForm.reset();
+            animalIdInput.value = '';
+            submitBtn.value = 'Salvar';
+        }
+
+
+        animalForm.addEventListener('submit', handleFormSubmit);
+        document.addEventListener('DOMContentLoaded', fetchAndRenderAnimals);
+    </script>
+</body>
+
+</html>
